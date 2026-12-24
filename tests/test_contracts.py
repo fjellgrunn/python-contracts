@@ -132,3 +132,33 @@ def test_overflow():
     data[3]["amountMinor"] = 1
     with pytest.raises(ContractError, match="OVERFLOW"):
         audit(ledger, data, lr)
+
+
+def test_portable_group_order_and_integral_answers():
+    changed = load("ledger-items")
+    expenses = [r for r in changed if r["key"]["kt"] == "entry"]
+    expenses[0]["category"] = "🚲"
+    expenses[1]["category"] = "\ue000"
+    ordered = [["\ue000", -2300], ["🚲", -1250]]
+    rule = lr | {
+        "checks": [
+            {
+                "name": "groups",
+                "op": "sum",
+                "from": "entry",
+                "columns": ["category"],
+                "value": "amountMinor",
+                "expected": ordered,
+            }
+        ]
+    }
+    assert facts(ledger, changed, rule)["groups"] == ordered
+    assert facts(ledger, changed[::-1], rule)["groups"] == ordered
+    other = load("ledger-items")
+    other[2]["key"]["pk"] = -0.0
+    other[2]["amountMinor"] = -1250.0
+    got = facts(ledger, other, lr)
+    assert type(got["postings"][0][0]) is int
+    assert type(got["postings"][0][-1]) is int
+    assert verify(ledger, lr, got)["ok"]
+    assert compare(ledger, entries, other)["ok"]
