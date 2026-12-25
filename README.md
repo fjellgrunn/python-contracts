@@ -1,4 +1,10 @@
+[![Fjell Contracts · Python. Check the answers an API returns.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/python-contracts.jpg)](https://getfjell.com/contracts.html?language=python)
+
+[Field guide](https://getfjell.com/contracts.html?language=python) · [Diagram](https://getfjell.com/diagrams.html?language=python#flow-contracts) · [Connections](https://getfjell.com/architecture.html?language=python#part-contracts) · [Playbook](https://github.com/fjellgrunn/python-contracts/blob/1318a917e36d4bb5a64c1a18084a320f49326063/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+
 # Fjell Contracts · Python
+
+> Protect an application answer during a migration. Keep the number of rows fixed, change a join and check whether the winning team changes.
 
 A transfer can preserve every record and still change the answer to “Who won?”.
 Test the business answers independently of a full snapshot comparison. Each
